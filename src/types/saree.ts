@@ -28,7 +28,10 @@ export interface SareeColorVariant {
   id: string;
   name: string;
   swatchHex: string;
-  recolor: FabricRecolorSpec;
+  /** Direct unique static image path under IMG_ROOT ("/images/sarees/...") */
+  imageSrc: string;
+  /** Optional fallback recolor spec when no static imageSrc is provided */
+  recolor?: FabricRecolorSpec;
 }
 
 export interface SareeProduct {
@@ -53,6 +56,9 @@ export interface SareeProduct {
   care: string;
   isNewArrival?: boolean;
   isBestSeller?: boolean;
+  poseNote?: string;
+  priceNote?: string;
+  productNote?: string;
   /** Strictly 3 distinct colour variations for every design */
   colors: [SareeColorVariant, SareeColorVariant, SareeColorVariant];
 }
@@ -79,8 +85,9 @@ export interface CartItem {
   colorId: string;
   colorName: string;
   swatchHex: string;
+  imageSrc: string;
   baseImageSrc: string;
-  recolor: FabricRecolorSpec;
+  recolor?: FabricRecolorSpec;
   price: number;
   quantity: number;
 }

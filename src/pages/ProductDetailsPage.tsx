@@ -181,10 +181,15 @@ export function ProductDetailsPage() {
                 {product.name}
               </h1>
 
-              <div className="flex items-baseline gap-3 tabular-nums">
+              <div className="flex items-baseline gap-3 tabular-nums flex-wrap">
                 <span className="text-3xl font-bold text-[#003F46]">
                   {formatINR(product.price)}
                 </span>
+                {product.priceNote && (
+                  <span className="text-xs font-semibold text-[#0D6B4F] bg-[#0D6B4F]/10 border border-[#0D6B4F]/25 px-2.5 py-0.5 rounded-sm">
+                    {product.priceNote}
+                  </span>
+                )}
                 {product.originalPrice && product.originalPrice > product.price && (
                   <>
                     <span className="text-lg text-[#6B7A7C] line-through">
@@ -197,9 +202,17 @@ export function ProductDetailsPage() {
                 )}
               </div>
               <p className="text-xs text-[#5B6B6D] mt-1">
-                Inclusive of blouse piece &middot; Dispatch details confirmed on WhatsApp
+                {product.priceNote
+                  ? `${product.priceNote} · Inclusive of unstitched blouse piece`
+                  : "Inclusive of blouse piece · Dispatch details confirmed on WhatsApp"}
               </p>
             </div>
+
+            {product.productNote && (
+              <div className="p-3.5 rounded-sm bg-[#FFF8E7] border border-[#C5A059]/60 text-sm text-[#003F46]">
+                <strong className="font-semibold">Note:</strong> {product.productNote}
+              </div>
+            )}
 
             <p className="text-sm sm:text-base text-[#2C3E40] leading-relaxed border-t border-[#C5A059]/25 pt-5">
               {product.description}

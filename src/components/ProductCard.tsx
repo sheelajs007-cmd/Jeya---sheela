@@ -126,8 +126,11 @@ export function ProductCard({ product, initialColorIndex = 0 }: ProductCardProps
           </h3>
         </Link>
 
-        <div className="flex items-baseline gap-2.5 mb-4 tabular-nums">
+        <div className="flex items-baseline gap-2.5 mb-4 tabular-nums flex-wrap">
           <span className="text-base font-semibold text-[#003F46]">{formatINR(product.price)}</span>
+          {product.priceNote && (
+            <span className="text-[11px] font-medium text-[#0D6B4F]">({product.priceNote})</span>
+          )}
           {product.originalPrice && product.originalPrice > product.price && (
             <span className="text-xs text-[#6B7A7C] line-through">
               {formatINR(product.originalPrice)}

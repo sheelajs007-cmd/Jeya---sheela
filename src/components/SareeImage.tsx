@@ -17,13 +17,20 @@ export function SareeImage({
   className = "",
   loading = "lazy",
 }: SareeImageProps) {
-  const initialSrc = color.recolor.isOriginal
-    ? baseImageSrc
-    : getCachedRecoloredUrl(baseImageSrc, color.id, color.recolor) ?? baseImageSrc;
+  // Primary path: every color swatch maps directly to its own unique static image file
+  const directSrc = color.imageSrc;
+  const usesRecolor = !directSrc && Boolean(color.recolor && !color.recolor.isOriginal);
+
+  const initialSrc = directSrc
+    ? directSrc
+    : usesRecolor && color.recolor
+    ? getCachedRecoloredUrl(baseImageSrc, color.id, color.recolor) ?? baseImageSrc
+    : baseImageSrc;
 
   const [displaySrc, setDisplaySrc] = useState<string>(initialSrc);
   const [isProcessing, setIsProcessing] = useState<boolean>(
-    !color.recolor.isOriginal && !getCachedRecoloredUrl(baseImageSrc, color.id, color.recolor)
+    usesRecolor &&
+      Boolean(color.recolor && !getCachedRecoloredUrl(baseImageSrc, color.id, color.recolor))
   );
   const [hasError, setHasError] = useState(false);
 
@@ -31,7 +38,13 @@ export function SareeImage({
     let active = true;
     setHasError(false);
 
-    if (color.recolor.isOriginal) {
+    if (color.imageSrc) {
+      setDisplaySrc(color.imageSrc);
+      setIsProcessing(false);
+      return;
+    }
+
+    if (!color.recolor || color.recolor.isOriginal) {
       setDisplaySrc(baseImageSrc);
       setIsProcessing(false);
       return;
@@ -60,7 +73,7 @@ export function SareeImage({
     return () => {
       active = false;
     };
-  }, [baseImageSrc, color.id, color.recolor]);
+  }, [baseImageSrc, color.id, color.imageSrc, color.recolor]);
 
   if (hasError) {
     return (

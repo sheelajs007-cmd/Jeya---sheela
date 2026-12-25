@@ -12,6 +12,22 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${fullNumber}?text=${encodeURIComponent(message)}`;
 }
 
+export function buildDirectWhatsAppUrl(message: string): string {
+  return buildWhatsAppUrl(message);
+}
+
+export function createCategoryOrderMessage(categoryName: string): string {
+  return [
+    `Hello ${SITE_CONFIG.name}!`,
+    ``,
+    `I would like to order ${categoryName}.`,
+    ``,
+    `Please share the available designs, colours, prices, and delivery details.`,
+    ``,
+    `Thank you!`,
+  ].join("\n");
+}
+
 export function createSingleSareeMessage(params: {
   name: string;
   colorName: string;

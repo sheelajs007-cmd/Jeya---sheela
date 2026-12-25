@@ -3,7 +3,7 @@ import { NavLink, Link, useNavigate } from "react-router-dom";
 import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { HEADER_NAV_LINKS, SAREE_CATEGORIES } from "../data/categories";
 import { useStore } from "../context/StoreContext";
-import { buildWhatsAppUrl, createGeneralEnquiryMessage } from "../utils/whatsapp";
+import { buildDirectWhatsAppUrl, createGeneralEnquiryMessage } from "../utils/whatsapp";
 import { BrandLogo } from "./BrandLogo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
@@ -26,7 +26,7 @@ export function Header() {
     setMobileMenuOpen(false);
   };
 
-  const whatsappHeaderUrl = buildWhatsAppUrl(
+  const whatsappHeaderUrl = buildDirectWhatsAppUrl(
     createGeneralEnquiryMessage("Saree Collection Enquiry")
   );
 
@@ -117,7 +117,7 @@ export function Header() {
             className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-sm bg-[#C5A059] hover:bg-[#E5C98B] text-[#003F46] text-xs font-semibold luxury-transition whitespace-nowrap shrink-0"
           >
             <WhatsAppIcon className="w-4 h-4" />
-            <span>WhatsApp Order</span>
+            <span>Order on WhatsApp</span>
           </a>
         </div>
       </div>
@@ -260,7 +260,7 @@ export function Header() {
                 className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-sm bg-[#C5A059] text-[#003F46] text-sm font-semibold"
               >
                 <WhatsAppIcon className="w-4 h-4" />
-                <span>WhatsApp Order</span>
+                <span>Order on WhatsApp</span>
               </a>
             </div>
           </aside>

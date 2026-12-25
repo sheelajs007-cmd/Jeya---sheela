@@ -99,6 +99,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           colorId: color.id,
           colorName: color.name,
           swatchHex: color.swatchHex,
+          imageSrc: color.imageSrc,
           baseImageSrc: product.baseImageSrc,
           recolor: color.recolor,
           price: product.price,

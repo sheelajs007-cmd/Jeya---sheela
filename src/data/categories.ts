@@ -63,6 +63,7 @@ export function makeColorVariant(
   name: string,
   swatchHex: string,
   opts: {
+    imageSrc?: string;
     isOriginal?: boolean;
     targetHue?: number;
     satScale?: number;
@@ -76,6 +77,7 @@ export function makeColorVariant(
     id,
     name,
     swatchHex,
+    imageSrc: opts.imageSrc ?? BASE_IMAGES[base],
     recolor: {
       ...profile,
       targetHue: opts.targetHue ?? profile.sourceHue,
@@ -83,7 +85,7 @@ export function makeColorVariant(
       targetSat: opts.targetSat,
       satMix: opts.satMix ?? 0.5,
       lightScale: opts.lightScale ?? 1,
-      isOriginal: opts.isOriginal ?? false,
+      isOriginal: opts.isOriginal ?? Boolean(opts.imageSrc),
     },
   };
 }
@@ -96,8 +98,11 @@ export const SAREE_CATEGORIES: SareeCategoryInfo[] = [
     route: "/silk-sarees",
     tagline: "Timeless lustrous silk weaves",
     description: "Heirloom silk sarees curated for celebrations, rituals, and treasured family gatherings.",
-    previewImage: BASE_IMAGES.kanchipuram,
-    previewColor: makeColorVariant("kanchipuram", "silk-preview", "Peacock Blue", "#006B8E", { isOriginal: true }),
+    previewImage: "/images/sarees/kanchipuram/kanchipuram-02-emerald-green.jpg",
+    previewColor: makeColorVariant("kanchipuram", "silk-preview", "Emerald Green", "#0E6E4F", {
+      imageSrc: "/images/sarees/kanchipuram/kanchipuram-02-emerald-green.jpg",
+      isOriginal: true,
+    }),
     featured: true,
   },
   {
@@ -107,13 +112,10 @@ export const SAREE_CATEGORIES: SareeCategoryInfo[] = [
     route: "/soft-silk-sarees",
     tagline: "Featherlight fluid grace",
     description: "Butter-soft pure silk drapes with subtle antique zari butti for effortless all-day elegance.",
-    previewImage: BASE_IMAGES.softSilk,
-    previewColor: makeColorVariant("softSilk", "soft-preview", "Lavender", "#9B72CF", {
-      targetHue: 268,
-      targetSat: 0.48,
-      satScale: 0.72,
-      lightScale: 1.48,
-      satMix: 0.6,
+    previewImage: "/images/sarees/soft-silk/soft-silk-01-royal-violet.jpg",
+    previewColor: makeColorVariant("softSilk", "soft-preview", "Royal Violet", "#6A3FA0", {
+      imageSrc: "/images/sarees/soft-silk/soft-silk-01-royal-violet.jpg",
+      isOriginal: true,
     }),
     featured: true,
   },
@@ -124,8 +126,11 @@ export const SAREE_CATEGORIES: SareeCategoryInfo[] = [
     route: "/cotton-sarees",
     tagline: "Breathable handloom artistry",
     description: "Crisp, airy handloom cotton drapes with fine selvedge borders tailored for Indian summers and grace.",
-    previewImage: BASE_IMAGES.cotton,
-    previewColor: makeColorVariant("cotton", "cotton-preview", "Sky Blue", "#1E54B8", { isOriginal: true }),
+    previewImage: "/images/sarees/cotton/cotton-01-cobalt-blue.jpg",
+    previewColor: makeColorVariant("cotton", "cotton-preview", "Cobalt Blue", "#1E54B8", {
+      imageSrc: "/images/sarees/cotton/cotton-01-cobalt-blue.jpg",
+      isOriginal: true,
+    }),
     featured: true,
   },
   {
@@ -135,13 +140,10 @@ export const SAREE_CATEGORIES: SareeCategoryInfo[] = [
     route: "/banarasi-sarees",
     tagline: "Opulent floral zari brocade",
     description: "Rich Varanasi-inspired brocade weaves featuring intricate metallic gold jaal motifs and grand pallus.",
-    previewImage: BASE_IMAGES.banarasi,
+    previewImage: "/images/sarees/banarasi/banarasi-01-royal-red.jpg",
     previewColor: makeColorVariant("banarasi", "banarasi-preview", "Royal Red", "#9E1B32", {
-      targetHue: 352,
-      targetSat: 0.74,
-      satScale: 1.05,
-      lightScale: 1.05,
-      satMix: 0.55,
+      imageSrc: "/images/sarees/banarasi/banarasi-01-royal-red.jpg",
+      isOriginal: true,
     }),
     featured: true,
   },
@@ -152,13 +154,10 @@ export const SAREE_CATEGORIES: SareeCategoryInfo[] = [
     route: "/kanchipuram-sarees",
     tagline: "Iconic temple zari borders",
     description: "Regal South Indian Kanchipuram drapes celebrated for broad gold zari borders and rich checked pallus.",
-    previewImage: BASE_IMAGES.kanchipuram,
-    previewColor: makeColorVariant("kanchipuram", "kanchi-preview", "Maroon", "#6E1A2C", {
-      targetHue: 348,
-      targetSat: 0.68,
-      satScale: 0.92,
-      lightScale: 0.78,
-      satMix: 0.55,
+    previewImage: "/images/sarees/kanchipuram/kanchipuram-01-peacock-blue.jpg",
+    previewColor: makeColorVariant("kanchipuram", "kanchi-preview", "Peacock Blue", "#006B8E", {
+      imageSrc: "/images/sarees/kanchipuram/kanchipuram-01-peacock-blue.jpg",
+      isOriginal: true,
     }),
     featured: true,
   },
@@ -217,8 +216,11 @@ export const SAREE_CATEGORIES: SareeCategoryInfo[] = [
     route: "/designer-sarees",
     tagline: "Contemporary couture finishing",
     description: "Curated statement sarees blending traditional Indian draping with scalloped embroidery and crystal detail.",
-    previewImage: BASE_IMAGES.designer,
-    previewColor: makeColorVariant("designer", "designer-preview", "Emerald Green", "#0D7A72", { isOriginal: true }),
+    previewImage: "/images/sarees/designer/designer-01-teal-emerald.jpg",
+    previewColor: makeColorVariant("designer", "designer-preview", "Teal Emerald", "#0D7A72", {
+      imageSrc: "/images/sarees/designer/designer-01-teal-emerald.jpg",
+      isOriginal: true,
+    }),
     featured: true,
   },
   {
@@ -228,13 +230,10 @@ export const SAREE_CATEGORIES: SareeCategoryInfo[] = [
     route: "/wedding-collection",
     tagline: "Bridal heirloom magnificence",
     description: "Auspicious bridal silks and richly woven brocade sarees created for weddings, muhurthams, and receptions.",
-    previewImage: BASE_IMAGES.banarasi,
+    previewImage: "/images/sarees/wedding/wedding-01-bridal-red.jpg",
     previewColor: makeColorVariant("banarasi", "wedding-preview", "Bridal Red", "#A1162B", {
-      targetHue: 355,
-      targetSat: 0.78,
-      satScale: 1.08,
-      lightScale: 1.02,
-      satMix: 0.6,
+      imageSrc: "/images/sarees/wedding/wedding-01-bridal-red.jpg",
+      isOriginal: true,
     }),
     featured: true,
   },
@@ -245,13 +244,10 @@ export const SAREE_CATEGORIES: SareeCategoryInfo[] = [
     route: "/stone-work-sarees",
     tagline: "Shimmering hand-set radiance",
     description: "Evening drapes adorned with hand-placed shimmering crystal stones along the body and scalloped pallu.",
-    previewImage: BASE_IMAGES.designer,
+    previewImage: "/images/sarees/stone-work/stone-work-01-royal-blue.jpg",
     previewColor: makeColorVariant("designer", "stone-preview", "Royal Blue", "#1E4399", {
-      targetHue: 222,
-      targetSat: 0.72,
-      satScale: 1.0,
-      lightScale: 1.04,
-      satMix: 0.58,
+      imageSrc: "/images/sarees/stone-work/stone-work-01-royal-blue.jpg",
+      isOriginal: true,
     }),
     featured: true,
   },
@@ -262,13 +258,10 @@ export const SAREE_CATEGORIES: SareeCategoryInfo[] = [
     route: "/party-wear-sarees",
     tagline: "Luminous evening elegance",
     description: "Statement cocktail and reception sarees rendered in jewel tones, champagne hues, and refined sheen.",
-    previewImage: BASE_IMAGES.designer,
-    previewColor: makeColorVariant("designer", "party-preview", "Champagne Gold", "#B99A5B", {
-      targetHue: 40,
-      targetSat: 0.44,
-      satScale: 0.6,
-      lightScale: 1.55,
-      satMix: 0.72,
+    previewImage: "/images/sarees/party-wear/party-wear-01-emerald-teal.jpg",
+    previewColor: makeColorVariant("designer", "party-preview", "Emerald Teal", "#0D7A72", {
+      imageSrc: "/images/sarees/party-wear/party-wear-01-emerald-teal.jpg",
+      isOriginal: true,
     }),
   },
   {

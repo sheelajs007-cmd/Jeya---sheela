@@ -80,6 +80,7 @@ export function CartPage() {
                         id: item.colorId,
                         name: item.colorName,
                         swatchHex: item.swatchHex,
+                        imageSrc: item.imageSrc,
                         recolor: item.recolor,
                       }}
                       alt={`${item.name} in ${item.colorName}`}

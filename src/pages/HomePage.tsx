@@ -1,10 +1,15 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Star } from "lucide-react";
-import { HERO_IMAGE_SRC, SAREE_CATEGORIES } from "../data/categories";
+import { SAREE_CATEGORIES } from "../data/categories";
 import { getBestSellers, getNewArrivals } from "../data/sarees";
 import { SAMPLE_REVIEWS } from "../data/reviews";
 import { SITE_CONFIG } from "../config/site";
-import { buildWhatsAppUrl, createGeneralEnquiryMessage } from "../utils/whatsapp";
+import {
+  buildDirectWhatsAppUrl,
+  buildWhatsAppUrl,
+  createCategoryOrderMessage,
+  createGeneralEnquiryMessage,
+} from "../utils/whatsapp";
 import { PeacockDivider } from "../components/PeacockDivider";
 import { ProductCard } from "../components/ProductCard";
 import { SareeImage } from "../components/SareeImage";
@@ -16,68 +21,82 @@ export function HomePage() {
   const whatsappUrl = buildWhatsAppUrl(
     createGeneralEnquiryMessage("Boutique Assistance")
   );
+  const silkSareesWhatsAppUrl = buildWhatsAppUrl(
+    createCategoryOrderMessage("Silk Sarees")
+  );
 
   return (
     <div className="bg-[#FFFDF7]">
-      {/* 1. LUXURY HERO SECTION */}
-      <section className="relative bg-[#003F46] text-[#FFFDF7] border-b-2 border-[#C5A059] overflow-hidden">
-        <div className="relative min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] flex items-center">
-          {/* Campaign background photograph */}
-          <img
-            src={HERO_IMAGE_SRC}
-            alt="Indian model draped in a royal peacock blue Kanchipuram silk saree with gold zari weave"
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-[75%_18%] sm:object-[68%_15%] lg:object-center"
-          />
-          {/* Measured contrast scrim for ultra-crisp legibility */}
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-[#003F46]/95 via-[#003F46]/80 to-[#003F46]/25 lg:from-[#003F46]/90 lg:via-[#003F46]/60 lg:to-transparent"
-            aria-hidden="true"
-          />
+      {/* 1. LUXURY HERO SECTION — Deep Royal Red & White */}
+      <section className="relative bg-gradient-to-br from-[#4D0512] via-[#6D0B1E] to-[#3B030D] text-white border-b-2 border-[#C5A059] overflow-hidden">
+        {/* Decorative subtle inner gold frame */}
+        <div
+          className="pointer-events-none absolute inset-4 sm:inset-6 border border-white/20"
+          aria-hidden="true"
+        />
 
-          {/* Decorative inner gold frame */}
-          <div
-            className="pointer-events-none absolute inset-4 sm:inset-6 border border-[#C5A059]/35"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 max-w-[1440px] mx-auto w-full px-6 sm:px-10 lg:px-16 py-16 lg:py-24">
-            <div className="max-w-xl">
-              <p className="text-xs sm:text-sm tracking-[0.22em] uppercase text-[#E5C98B] mb-4">
+        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-6 sm:px-10 lg:px-16 py-12 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 max-w-xl">
+              <p className="text-xs sm:text-sm tracking-[0.22em] uppercase text-white/90 mb-4">
                 {SITE_CONFIG.tagline}
               </p>
 
               <h1
-                className="font-serif-luxury text-[#E5C98B] font-semibold tracking-[0.04em] leading-[1.08] mb-5"
+                className="font-serif-luxury text-white font-semibold tracking-[0.04em] leading-[1.08] mb-5"
                 style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)", textWrap: "balance" }}
               >
                 The Art of Elegant Draping
               </h1>
 
-              <p className="font-serif-luxury italic text-xl sm:text-2xl text-[#FFFDF7] mb-4">
+              <p className="font-serif-luxury italic text-xl sm:text-2xl text-white/95 mb-4">
                 Discover Timeless Beauty in Every Thread.
               </p>
 
-              <p className="text-sm sm:text-base text-[#E2ECEB]/90 leading-relaxed mb-8 max-w-lg">
+              <p className="text-sm sm:text-base text-white/85 leading-relaxed mb-8 max-w-lg">
                 Explore our beautiful collection of traditional and contemporary sarees,
                 carefully selected to make every occasion special. Every design is available
                 in three distinctive colour variations.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-start gap-4">
                 <Link
                   to="/collections"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-[#C5A059] hover:bg-[#E5C98B] text-[#003F46] text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase luxury-transition whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase luxury-transition whitespace-nowrap"
                 >
                   <span>Explore Collection</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  to="/wedding-collection"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-[#005F60]/80 hover:bg-[#005F60] text-[#FFFDF7] border border-[#E5C98B]/80 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase luxury-transition whitespace-nowrap"
-                >
-                  <span>Shop Now</span>
-                </Link>
+                <div className="flex flex-col items-stretch gap-3">
+                  <Link
+                    to="/wedding-collection"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-[#FFB800] hover:bg-[#FFC933] text-[#1A1A1A] text-xs sm:text-sm font-bold tracking-[0.12em] uppercase luxury-transition whitespace-nowrap shadow-[0_6px_18px_rgba(0,0,0,0.22)]"
+                  >
+                    <span>Shop Now</span>
+                  </Link>
+                  <a
+                    href={silkSareesWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold tracking-[0.12em] uppercase luxury-transition whitespace-nowrap shadow-[0_6px_18px_rgba(0,0,0,0.22)]"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                    <span>Order on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[390px] p-2.5 border border-[#FFB800]/65 bg-[#3B030D]/55 rounded-sm shadow-[0_18px_46px_rgba(0,0,0,0.38)]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-[#DDD9D3]">
+                  <img
+                    src="/images/sarees/banarasi/banarasi-01-royal-red.jpg"
+                    alt="Indian model draped in a royal red Banarasi silk saree with gold zari weave"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -101,34 +120,52 @@ export function HomePage() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
-          {SAREE_CATEGORIES.map((category) => (
-            <Link
-              key={category.slug}
-              to={category.route}
-              className="group flex flex-col bg-white border border-[#C5A059]/35 hover:border-[#C5A059] rounded-sm overflow-hidden shadow-[0_2px_10px_rgba(0,63,70,0.04)] hover:shadow-[0_10px_24px_rgba(0,63,70,0.12)] luxury-transition hover:-translate-y-0.5"
-            >
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F9F7F2]">
-                <SareeImage
-                  baseImageSrc={category.previewImage}
-                  color={category.previewColor}
-                  alt={category.name}
-                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                />
-                <div
-                  className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#003F46]/90 via-[#003F46]/35 to-transparent"
-                  aria-hidden="true"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-3 text-left">
-                  <h3 className="font-serif-luxury text-lg sm:text-xl font-semibold text-[#E5C98B] leading-tight">
-                    {category.name}
-                  </h3>
-                  <p className="text-[11px] text-[#FFFDF7]/85 truncate mt-0.5">
-                    {category.tagline}
-                  </p>
+          {SAREE_CATEGORIES.map((category) => {
+            const categoryWhatsAppUrl = buildWhatsAppUrl(
+              createCategoryOrderMessage(category.name)
+            );
+            return (
+              <div
+                key={category.slug}
+                className="group flex flex-col bg-white border border-[#C5A059]/35 hover:border-[#C5A059] rounded-sm overflow-hidden shadow-[0_2px_10px_rgba(0,63,70,0.04)] hover:shadow-[0_10px_24px_rgba(0,63,70,0.12)] luxury-transition hover:-translate-y-0.5"
+              >
+                <Link
+                  to={category.route}
+                  className="relative aspect-[3/4] w-full overflow-hidden bg-[#F9F7F2] block"
+                >
+                  <SareeImage
+                    baseImageSrc={category.previewImage}
+                    color={category.previewColor}
+                    alt={category.name}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#003F46]/90 via-[#003F46]/35 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3 text-left">
+                    <h3 className="font-serif-luxury text-lg sm:text-xl font-semibold text-[#E5C98B] leading-tight">
+                      {category.name}
+                    </h3>
+                    <p className="text-[11px] text-[#FFFDF7]/85 truncate mt-0.5">
+                      {category.tagline}
+                    </p>
+                  </div>
+                </Link>
+                <div className="p-2.5 bg-white border-t border-[#C5A059]/25">
+                  <a
+                    href={categoryWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 py-2 px-1.5 sm:px-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-[10.5px] sm:text-xs font-semibold rounded-sm luxury-transition whitespace-nowrap"
+                  >
+                    <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>Order on WhatsApp</span>
+                  </a>
                 </div>
               </div>
-            </Link>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -245,7 +282,7 @@ export function HomePage() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-sm border border-[#E5C98B]/80 text-[#FFFDF7] hover:bg-white/10 text-xs font-semibold uppercase tracking-[0.12em] luxury-transition"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-sm bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-semibold uppercase tracking-[0.12em] luxury-transition"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>Enquire on WhatsApp</span>
@@ -257,7 +294,7 @@ export function HomePage() {
               <div className="relative p-3 border border-[#C5A059]/65 bg-[#003F46]/40">
                 <div className="aspect-[3/4] overflow-hidden">
                   <img
-                    src="/src/assets/images/saree_kanchipuram_peacock_1798205857286.jpg"
+                    src="/images/sarees/kanchipuram/kanchipuram-01-peacock-blue.jpg"
                     alt="JS Peacock Saree's signature peacock blue Kanchipuram silk saree"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top"
