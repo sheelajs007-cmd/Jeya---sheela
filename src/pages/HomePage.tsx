@@ -27,42 +27,112 @@ export function HomePage() {
 
   return (
     <div className="bg-[#FFFDF7]">
-      {/* 1. LUXURY HERO SECTION — Deep Royal Red & White */}
-      <section className="relative bg-gradient-to-br from-[#4D0512] via-[#6D0B1E] to-[#3B030D] text-white border-b-2 border-[#C5A059] overflow-hidden">
-        {/* Decorative subtle inner gold frame */}
+      {/* 1. LUXURY HERO SECTION — Royal Maroon & Gold Theme */}
+      <section className="relative bg-gradient-to-br from-[#2B0209] via-[#5E0819] to-[#3A030E] text-white border-b-2 border-[#C5A059] overflow-hidden">
+        {/* Subtle silk drapery & gold zari background accents */}
+        <svg
+          className="pointer-events-none absolute inset-0 w-full h-full"
+          viewBox="0 0 1440 720"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern id="heroZariPattern" width="64" height="64" patternUnits="userSpaceOnUse">
+              <path
+                d="M32 3 L61 32 L32 61 L3 32 Z"
+                fill="none"
+                stroke="#E5C98B"
+                strokeWidth="0.6"
+                opacity="0.1"
+              />
+              <circle cx="32" cy="32" r="1.8" fill="#E5C98B" opacity="0.11" />
+            </pattern>
+            <linearGradient id="heroGoldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#E9BD62" stopOpacity="0" />
+              <stop offset="35%" stopColor="#F7DF9D" stopOpacity="0.34" />
+              <stop offset="68%" stopColor="#C78D31" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#F7DF9D" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="heroSilkFold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#A61934" stopOpacity="0.38" />
+              <stop offset="55%" stopColor="#4A0412" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#210107" stopOpacity="0.55" />
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="720" fill="url(#heroZariPattern)" />
+          <path
+            d="M-60 90 C220 210, 440 40, 760 165 C1060 280, 1260 95, 1520 190 L1520 -20 L-60 -20 Z"
+            fill="url(#heroSilkFold)"
+            opacity="0.7"
+          />
+          <path
+            d="M-40 620 C240 470, 480 650, 820 510 C1110 390, 1300 540, 1520 360 L1520 750 L-40 750 Z"
+            fill="url(#heroSilkFold)"
+            opacity="0.82"
+          />
+          <path
+            d="M-40 555 C260 430, 500 595, 840 470 C1120 365, 1300 495, 1520 315"
+            fill="none"
+            stroke="url(#heroGoldRibbon)"
+            strokeWidth="2.2"
+          />
+          <path
+            d="M-40 568 C260 443, 500 608, 840 483 C1120 378, 1300 508, 1520 328"
+            fill="none"
+            stroke="url(#heroGoldRibbon)"
+            strokeWidth="0.9"
+            opacity="0.65"
+          />
+        </svg>
+
+        {/* Warm ambient spotlight behind right-side portrait */}
         <div
-          className="pointer-events-none absolute inset-4 sm:inset-6 border border-white/20"
+          className="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 w-[520px] h-[520px] sm:w-[680px] sm:h-[680px] rounded-full bg-[radial-gradient(circle,rgba(232,184,84,0.28)_0%,rgba(128,16,38,0.18)_45%,transparent_72%)] blur-2xl"
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-6 sm:px-10 lg:px-16 py-12 lg:py-16">
+        {/* Delicate antique gold inner hairline frame */}
+        <div
+          className="pointer-events-none absolute inset-3 sm:inset-5 border border-[#E5C98B]/25 rounded-[2px]"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-10 lg:px-16 py-10 sm:py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 max-w-xl">
-              <p className="text-xs sm:text-sm tracking-[0.22em] uppercase text-white/90 mb-4">
-                {SITE_CONFIG.tagline}
-              </p>
+            {/* Left Content */}
+            <div className="lg:col-span-7 max-w-2xl text-center lg:text-left mx-auto lg:mx-0">
+              <div className="inline-flex items-center justify-center lg:justify-start gap-3 mb-4 sm:mb-5">
+                <span className="hidden sm:block w-8 h-px bg-gradient-to-r from-transparent to-[#F2CF78]" />
+                <p className="text-[10.5px] sm:text-xs font-semibold tracking-[0.18em] sm:tracking-[0.24em] uppercase text-[#F5D98E]">
+                  {SITE_CONFIG.tagline}
+                </p>
+                <span className="hidden sm:block w-8 h-px bg-gradient-to-l from-transparent to-[#F2CF78]" />
+              </div>
 
               <h1
-                className="font-serif-luxury text-white font-semibold tracking-[0.04em] leading-[1.08] mb-5"
-                style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)", textWrap: "balance" }}
+                className="font-serif-luxury font-semibold tracking-[0.02em] leading-[1.05] mb-5 text-white drop-shadow-[0_4px_18px_rgba(18,0,4,0.55)]"
+                style={{ fontSize: "clamp(2.4rem, 5.2vw, 4.65rem)", textWrap: "balance" }}
               >
-                The Art of Elegant Draping
+                <span className="block">The Art of</span>
+                <span className="block bg-gradient-to-b from-[#FFFBE8] via-[#F7DC91] to-[#D49C39] bg-clip-text text-transparent">
+                  Elegant Draping
+                </span>
               </h1>
 
-              <p className="font-serif-luxury italic text-xl sm:text-2xl text-white/95 mb-4">
+              <p className="font-serif-luxury italic text-xl sm:text-2xl lg:text-[26px] text-[#FDECCF] mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
                 Discover Timeless Beauty in Every Thread.
               </p>
 
-              <p className="text-sm sm:text-base text-white/85 leading-relaxed mb-8 max-w-lg">
+              <p className="text-sm sm:text-base text-[#FFF4E6]/85 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
                 Explore our beautiful collection of traditional and contemporary sarees,
-                carefully selected to make every occasion special. Every design is available
-                in three distinctive colour variations.
+                carefully selected to make every occasion special. Every design is crafted
+                with rich weaves and curated colour variations.
               </p>
 
-              <div className="flex flex-wrap items-start gap-4">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-start justify-center lg:justify-start gap-3.5 sm:gap-4 max-w-md sm:max-w-none mx-auto lg:mx-0">
                 <Link
                   to="/collections"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-transparent hover:bg-white/10 text-white border border-white text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase luxury-transition whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2.5 h-[52px] px-7 rounded-sm bg-[#2B0209]/35 hover:bg-white/10 text-white border border-white/90 text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase luxury-transition whitespace-nowrap"
                 >
                   <span>Explore Collection</span>
                   <ArrowRight className="w-4 h-4" />
@@ -70,7 +140,7 @@ export function HomePage() {
                 <div className="flex flex-col items-stretch gap-3">
                   <Link
                     to="/wedding-collection"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-[#FFB800] hover:bg-[#FFC933] text-[#1A1A1A] text-xs sm:text-sm font-bold tracking-[0.12em] uppercase luxury-transition whitespace-nowrap shadow-[0_6px_18px_rgba(0,0,0,0.22)]"
+                    className="inline-flex items-center justify-center gap-2 h-[52px] px-8 rounded-sm bg-gradient-to-b from-[#FFCA2C] to-[#FFB800] hover:from-[#FFD34D] hover:to-[#FFC420] text-[#24040A] text-xs sm:text-sm font-bold tracking-[0.12em] uppercase luxury-transition whitespace-nowrap shadow-[0_8px_22px_rgba(255,184,0,0.28)]"
                   >
                     <span>Shop Now</span>
                   </Link>
@@ -78,7 +148,7 @@ export function HomePage() {
                     href={silkSareesWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold tracking-[0.12em] uppercase luxury-transition whitespace-nowrap shadow-[0_6px_18px_rgba(0,0,0,0.22)]"
+                    className="inline-flex items-center justify-center gap-2 h-[52px] px-7 rounded-sm bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs sm:text-sm font-bold tracking-[0.1em] uppercase luxury-transition whitespace-nowrap shadow-[0_8px_22px_rgba(37,211,102,0.3)]"
                   >
                     <WhatsAppIcon className="w-4 h-4 shrink-0" />
                     <span>Order on WhatsApp</span>
@@ -87,16 +157,53 @@ export function HomePage() {
               </div>
             </div>
 
+            {/* Right Model Portrait inside Royal Golden Arch Frame (unaltered original photo) */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[390px] p-2.5 border border-[#FFB800]/65 bg-[#3B030D]/55 rounded-sm shadow-[0_18px_46px_rgba(0,0,0,0.38)]">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-[#DDD9D3]">
-                  <img
-                    src="/images/sarees/wedding/bridal-zari-crimson-red-emerald.jpg"
-                    alt="Traditional crimson red and emerald green bridal zari woven silk saree"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top"
-                  />
+              <div className="relative w-full max-w-[295px] sm:max-w-[385px] lg:max-w-[420px]">
+                {/* Crown lotus ornament */}
+                <svg
+                  className="pointer-events-none absolute -top-5 left-1/2 -translate-x-1/2 w-24 h-12 z-20 drop-shadow-[0_4px_10px_rgba(0,0,0,0.45)]"
+                  viewBox="0 0 120 60"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="archLotus" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#FFF6D6" />
+                      <stop offset="55%" stopColor="#E6BD61" />
+                      <stop offset="100%" stopColor="#A97420" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M60 4 C69 20, 71 31, 60 42 C49 31, 51 20, 60 4 Z" fill="url(#archLotus)" stroke="#7E5010" strokeWidth="1" />
+                  <path d="M60 40 C43 34, 34 22, 42 12 C51 19, 55 29, 60 40 Z" fill="url(#archLotus)" stroke="#7E5010" strokeWidth="0.8" />
+                  <path d="M60 40 C77 34, 86 22, 78 12 C69 19, 65 29, 60 40 Z" fill="url(#archLotus)" stroke="#7E5010" strokeWidth="0.8" />
+                  <path d="M60 42 C34 42, 20 33, 24 21 C38 26, 48 34, 60 42 Z" fill="url(#archLotus)" opacity="0.92" />
+                  <path d="M60 42 C86 42, 100 33, 96 21 C82 26, 72 34, 60 42 Z" fill="url(#archLotus)" opacity="0.92" />
+                  <circle cx="60" cy="29" r="4.5" fill="#FFFDF2" />
+                </svg>
+
+                {/* Double-rimmed golden arch frame */}
+                <div className="relative p-2.5 sm:p-3 rounded-t-[999px] rounded-b-sm bg-gradient-to-b from-[#F5DB94] via-[#C9963A] to-[#9A6B1C] shadow-[0_22px_54px_rgba(12,0,3,0.62)]">
+                  <div className="p-1.5 rounded-t-[999px] rounded-b-[2px] bg-[#3B030E] border border-[#F2CF78]/50">
+                    <div className="relative aspect-[1340/1830] w-full overflow-hidden rounded-t-[999px] rounded-b-[2px] bg-[#2B0209]">
+                      <img
+                        src="/images/brand/hero-model-maroon-gold.jpg"
+                        alt="Woman wearing a royal maroon and gold silk saree"
+                        className="absolute max-w-none pointer-events-none select-none"
+                        style={{
+                          width: "194.85%",
+                          height: "190.22%",
+                          left: "-41.04%",
+                          top: "-83.5%",
+                        }}
+                      />
+                    </div>
+                  </div>
                 </div>
+
+                {/* Stepped gold plinth base */}
+                <div className="mx-2 h-2.5 rounded-b-[3px] bg-gradient-to-r from-[#A67322] via-[#F7DC91] to-[#A67322] shadow-[0_8px_18px_rgba(0,0,0,0.45)]" />
+                <div className="mx-6 h-1.5 rounded-b-[3px] bg-gradient-to-r from-[#875814] via-[#D9A74A] to-[#875814]" />
               </div>
             </div>
           </div>

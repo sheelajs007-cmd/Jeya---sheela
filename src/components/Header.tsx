@@ -33,14 +33,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-[#003F46] text-[#FFFDF7] border-b border-[#C5A059]/50 shadow-[0_4px_20px_rgba(0,40,44,0.18)]">
       {/* Main Brand & Action Row */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-[68px] sm:h-[76px] flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Mobile Menu + Brand Logo */}
-        <div className="flex items-center gap-3 min-w-0">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 sm:flex-initial">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open navigation menu"
-            className="lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-sm border border-[#C5A059]/40 text-[#E5C98B] hover:bg-[#005F60] luxury-transition cursor-pointer shrink-0"
+            className="lg:hidden h-9 w-9 sm:h-10 sm:w-10 inline-flex items-center justify-center rounded-sm border border-[#C5A059]/40 text-[#E5C98B] hover:bg-[#005F60] luxury-transition cursor-pointer shrink-0"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -73,12 +73,12 @@ export function Header() {
         </form>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setMobileSearchOpen((v) => !v)}
             aria-label="Toggle search bar"
-            className="md:hidden h-10 w-10 inline-flex items-center justify-center rounded-sm border border-[#C5A059]/35 text-[#E5C98B] hover:bg-[#005F60] luxury-transition cursor-pointer"
+            className="md:hidden h-9 w-9 inline-flex items-center justify-center rounded-sm border border-[#C5A059]/35 text-[#E5C98B] hover:bg-[#005F60] luxury-transition cursor-pointer"
           >
             <Search className="w-4 h-4" />
           </button>
@@ -86,7 +86,7 @@ export function Header() {
           <Link
             to="/wishlist"
             aria-label={`Wishlist (${wishlist.length} items)`}
-            className="relative h-10 px-2.5 sm:px-3 inline-flex items-center gap-1.5 rounded-sm border border-[#C5A059]/35 text-[#FFFDF7] hover:bg-[#005F60] hover:border-[#E5C98B] luxury-transition whitespace-nowrap shrink-0"
+            className="relative h-9 sm:h-10 px-2 sm:px-3 inline-flex items-center gap-1.5 rounded-sm border border-[#C5A059]/35 text-[#FFFDF7] hover:bg-[#005F60] hover:border-[#E5C98B] luxury-transition whitespace-nowrap shrink-0"
           >
             <Heart className="w-4 h-4 text-[#E5C98B]" />
             <span className="hidden xl:inline text-xs font-medium">Wishlist</span>
@@ -101,7 +101,7 @@ export function Header() {
             type="button"
             onClick={openCartDrawer}
             aria-label={`Shopping cart (${cartCount} items)`}
-            className="relative h-10 px-2.5 sm:px-3 inline-flex items-center gap-1.5 rounded-sm border border-[#C5A059]/45 bg-[#005F60]/80 text-[#FFFDF7] hover:bg-[#005F60] hover:border-[#E5C98B] luxury-transition cursor-pointer whitespace-nowrap shrink-0"
+            className="relative h-9 sm:h-10 px-2 sm:px-3 inline-flex items-center gap-1.5 rounded-sm border border-[#C5A059]/45 bg-[#005F60]/80 text-[#FFFDF7] hover:bg-[#005F60] hover:border-[#E5C98B] luxury-transition cursor-pointer whitespace-nowrap shrink-0"
           >
             <ShoppingBag className="w-4 h-4 text-[#E5C98B]" />
             <span className="hidden xl:inline text-xs font-medium">Cart</span>
