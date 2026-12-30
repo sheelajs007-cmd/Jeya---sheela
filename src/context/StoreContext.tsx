@@ -1,5 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { CartItem, SareeColorVariant, SareeProduct, WishlistItem } from "../types/saree";
+import { SAREES } from "../data/sarees";
+
+const VALID_PRODUCT_IDS = new Set(SAREES.map((s) => s.id));
 
 const CART_STORAGE_KEY = "js_peacock_cart_v1";
 const WISHLIST_STORAGE_KEY = "js_peacock_wishlist_v1";
@@ -42,9 +45,15 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>(() => readStorage<CartItem[]>(CART_STORAGE_KEY, []));
+  const [cart, setCart] = useState<CartItem[]>(() =>
+    readStorage<CartItem[]>(CART_STORAGE_KEY, []).filter((item) =>
+      VALID_PRODUCT_IDS.has(item.productId)
+    )
+  );
   const [wishlist, setWishlist] = useState<WishlistItem[]>(() =>
-    readStorage<WishlistItem[]>(WISHLIST_STORAGE_KEY, [])
+    readStorage<WishlistItem[]>(WISHLIST_STORAGE_KEY, []).filter((item) =>
+      VALID_PRODUCT_IDS.has(item.productId)
+    )
   );
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);

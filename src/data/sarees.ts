@@ -13,11 +13,16 @@ const CATEGORY_BASE_PHOTO: Record<string, BasePhotoKey> = {
   cotton: "cotton",
   banarasi: "banarasi",
   kanchipuram: "kanchipuram",
+  silk: "kanchipuram",
   "soft-silk": "softSilk",
   "stone-work": "designer",
   "party-wear": "designer",
   wedding: "banarasi",
   designer: "designer",
+  georgette: "designer",
+  "daily-wear": "cotton",
+  embroidery: "designer",
+  traditional: "cotton",
 };
 
 /**
@@ -31,14 +36,14 @@ export const SAREES: SareeProduct[] = CATEGORIES.flatMap((category) => {
   const basePhoto = CATEGORY_BASE_PHOTO[category.key] ?? "designer";
 
   return designs.map((design): SareeProduct => {
-    const colorVariants = design.colors.slice(0, COLORS_PER_DESIGN).map(
+    const colorVariants = design.colors.map(
       (color): SareeColorVariant => ({
         id: color.id,
         name: color.name,
         swatchHex: color.swatchHex,
         imageSrc: resolveSwatchImagePath(category.folder, design.id, color),
       })
-    ) as [SareeColorVariant, SareeColorVariant, SareeColorVariant];
+    );
 
     return {
       id: design.id,
@@ -75,9 +80,15 @@ export function getSareeBySlug(slug: string): SareeProduct | undefined {
 }
 
 export function getSareesByCategory(slug: CategorySlug): SareeProduct[] {
-  return SAREES.filter(
-    (s) => s.category === slug || s.secondaryCategories.includes(slug)
-  );
+  if (slug === "traditional-sarees") {
+    return SAREES.filter(
+      (s) =>
+        s.category === slug ||
+        (s.id === "traditional-paisley-butta-silk" &&
+          s.secondaryCategories.includes("traditional-sarees"))
+    );
+  }
+  return SAREES.filter((s) => s.category === slug);
 }
 
 export function getNewArrivals(): SareeProduct[] {
@@ -91,14 +102,23 @@ export function getBestSellers(): SareeProduct[] {
 export function searchSarees(query: string): SareeProduct[] {
   const q = query.trim().toLowerCase();
   if (!q) return SAREES;
+  const matchedCategory = CATEGORIES.find(
+    (c) =>
+      c.slug === q ||
+      c.label.toLowerCase() === q ||
+      c.categoryLabel.toLowerCase() === q ||
+      `${c.label.toLowerCase()} sarees` === q ||
+      `${c.label.toLowerCase()} saree` === q
+  );
+  if (matchedCategory) {
+    return SAREES.filter((s) => s.category === matchedCategory.slug);
+  }
   return SAREES.filter((s) => {
     const colorMatch = s.colors.some((c) => c.name.toLowerCase().includes(q));
     return (
       s.name.toLowerCase().includes(q) ||
       s.categoryLabel.toLowerCase().includes(q) ||
-      s.fabric.toLowerCase().includes(q) ||
-      s.description.toLowerCase().includes(q) ||
-      s.occasion.toLowerCase().includes(q) ||
+      s.sku.toLowerCase().includes(q) ||
       colorMatch
     );
   });

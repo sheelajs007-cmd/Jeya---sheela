@@ -30,9 +30,11 @@ export function createCategoryOrderMessage(categoryName: string): string {
 
 export function createSingleSareeMessage(params: {
   name: string;
+  sku?: string;
   colorName: string;
   price: number;
   quantity: number;
+  length?: string;
 }): string {
   const total = params.price * params.quantity;
   return [
@@ -41,7 +43,9 @@ export function createSingleSareeMessage(params: {
     `I would like to order this saree.`,
     ``,
     `Saree Name: ${params.name}`,
+    ...(params.sku ? [`SKU: ${params.sku}`] : []),
     `Selected Colour: ${params.colorName}`,
+    ...(params.length ? [`Length: ${params.length}`] : []),
     `Price: ${formatINR(params.price)}`,
     `Quantity: ${params.quantity}`,
     `Total: ${formatINR(total)}`,

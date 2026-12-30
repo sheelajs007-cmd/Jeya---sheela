@@ -5,6 +5,7 @@ import type { SareeProduct } from "../types/saree";
 import { useStore } from "../context/StoreContext";
 import { buildWhatsAppUrl, createSingleSareeMessage, formatINR } from "../utils/whatsapp";
 import { SareeImage } from "./SareeImage";
+import { QuickViewModal } from "./QuickViewModal";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 interface ProductCardProps {
@@ -13,8 +14,9 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, initialColorIndex = 0 }: ProductCardProps) {
-  const safeInitial = Math.min(2, Math.max(0, initialColorIndex));
+  const safeInitial = Math.min(Math.max(0, product.colors.length - 1), Math.max(0, initialColorIndex));
   const [selectedIdx, setSelectedIdx] = useState<number>(safeInitial);
+  const [quickViewOpen, setQuickViewOpen] = useState(false);
   const { addToCart, isInWishlist, toggleWishlist } = useStore();
 
   const selectedColor = product.colors[selectedIdx] ?? product.colors[0];
@@ -23,9 +25,11 @@ export function ProductCard({ product, initialColorIndex = 0 }: ProductCardProps
   const whatsappUrl = buildWhatsAppUrl(
     createSingleSareeMessage({
       name: product.name,
+      sku: product.sku,
       colorName: selectedColor.name,
       price: product.price,
       quantity: 1,
+      length: product.length,
     })
   );
 
@@ -62,6 +66,17 @@ export function ProductCard({ product, initialColorIndex = 0 }: ProductCardProps
         >
           <Heart className="w-4 h-4" fill={wishlisted ? "currentColor" : "none"} />
         </button>
+
+        {/* Quick View trigger button */}
+        <button
+          type="button"
+          onClick={() => setQuickViewOpen(true)}
+          aria-label={`Quick view ${product.name}`}
+          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm bg-[#003F46]/90 hover:bg-[#003F46] text-[#E5C98B] text-[10.5px] font-semibold uppercase tracking-[0.08em] border border-[#C5A059]/60 cursor-pointer luxury-transition"
+        >
+          <Eye className="w-3.5 h-3.5 shrink-0" />
+          <span>Quick View</span>
+        </button>
       </div>
 
       {/* Three Matching Colour Selection Thumbnails */}
@@ -70,9 +85,23 @@ export function ProductCard({ product, initialColorIndex = 0 }: ProductCardProps
           <span className="text-[11px] font-medium text-[#003F46]/75 truncate">
             Colour: <span className="text-[#003F46] font-semibold">{selectedColor.name}</span>
           </span>
-          <span className="text-[11px] text-[#8E6F31] shrink-0">3 colours</span>
+          <span className="text-[11px] text-[#8E6F31] shrink-0">
+            {product.colors.length === 1 ? "1 colour" : `${product.colors.length} colours`}
+          </span>
         </div>
-        <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={`Select colour for ${product.name}`}>
+        <div
+          className={`grid gap-2 ${
+            product.colors.length === 1
+              ? "grid-cols-1 max-w-[104px]"
+              : product.colors.length === 2
+              ? "grid-cols-2 max-w-[208px]"
+              : product.colors.length === 4
+              ? "grid-cols-4"
+              : "grid-cols-3"
+          }`}
+          role="radiogroup"
+          aria-label={`Select colour for ${product.name}`}
+        >
           {product.colors.map((variant, idx) => {
             const isActive = idx === selectedIdx;
             return (
@@ -168,6 +197,14 @@ export function ProductCard({ product, initialColorIndex = 0 }: ProductCardProps
           </a>
         </div>
       </div>
+
+      {quickViewOpen && (
+        <QuickViewModal
+          product={product}
+          initialColorIndex={selectedIdx}
+          onClose={() => setQuickViewOpen(false)}
+        />
+      )}
     </article>
   );
 }

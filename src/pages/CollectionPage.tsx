@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import type { CategorySlug } from "../types/saree";
 import { SAREE_CATEGORIES, getCategoryBySlug } from "../data/categories";
-import { SAREES, getSareesByCategory } from "../data/sarees";
+import { SAREES, getSareesByCategory, searchSarees } from "../data/sarees";
 import { ProductCard } from "../components/ProductCard";
 import { PeacockDivider } from "../components/PeacockDivider";
 
@@ -33,20 +33,12 @@ export function CollectionPage({ categorySlug }: CollectionPageProps) {
 
   const filteredProducts = useMemo(() => {
     const baseList = categorySlug ? getSareesByCategory(categorySlug) : SAREES;
-    const q = effectiveQuery.trim().toLowerCase();
+    const q = effectiveQuery.trim();
 
     const matched = q
-      ? baseList.filter((s) => {
-          const colorHit = s.colors.some((c) => c.name.toLowerCase().includes(q));
-          return (
-            s.name.toLowerCase().includes(q) ||
-            s.categoryLabel.toLowerCase().includes(q) ||
-            s.fabric.toLowerCase().includes(q) ||
-            s.description.toLowerCase().includes(q) ||
-            s.occasion.toLowerCase().includes(q) ||
-            colorHit
-          );
-        })
+      ? categorySlug
+        ? searchSarees(q).filter((s) => s.category === categorySlug)
+        : searchSarees(q)
       : baseList;
 
     const sorted = [...matched];

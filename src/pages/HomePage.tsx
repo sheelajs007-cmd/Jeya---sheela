@@ -91,8 +91,8 @@ export function HomePage() {
               <div className="relative w-full max-w-[390px] p-2.5 border border-[#FFB800]/65 bg-[#3B030D]/55 rounded-sm shadow-[0_18px_46px_rgba(0,0,0,0.38)]">
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2px] bg-[#DDD9D3]">
                   <img
-                    src="/images/sarees/banarasi/banarasi-01-royal-red.jpg"
-                    alt="Indian model draped in a royal red Banarasi silk saree with gold zari weave"
+                    src="/images/sarees/wedding/bridal-zari-crimson-red-emerald.jpg"
+                    alt="Traditional crimson red and emerald green bridal zari woven silk saree"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top"
                   />
@@ -294,8 +294,8 @@ export function HomePage() {
               <div className="relative p-3 border border-[#C5A059]/65 bg-[#003F46]/40">
                 <div className="aspect-[3/4] overflow-hidden">
                   <img
-                    src="/images/sarees/kanchipuram/kanchipuram-01-peacock-blue.jpg"
-                    alt="JS Peacock Saree's signature peacock blue Kanchipuram silk saree"
+                    src="/images/sarees/kanchipuram/vaira-oosi-royal-purple-teal.jpg"
+                    alt="JS Peacock Saree's Kanchipuram handloom vaira oosi soft silk saree"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top"
                   />

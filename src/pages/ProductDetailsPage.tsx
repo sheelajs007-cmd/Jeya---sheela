@@ -66,9 +66,11 @@ export function ProductDetailsPage() {
   const whatsappUrl = buildWhatsAppUrl(
     createSingleSareeMessage({
       name: product.name,
+      sku: product.sku,
       colorName: selectedColor.name,
       price: product.price,
       quantity,
+      length: product.length,
     })
   );
 
@@ -128,13 +130,25 @@ export function ProductDetailsPage() {
                   Selected Colour: <strong className="text-[#E5C98B]">{selectedColor.name}</strong>
                 </span>
                 <span className="text-[11px] text-[#E5C98B]/85 shrink-0">
-                  {selectedColorIdx + 1} / 3
+                  {selectedColorIdx + 1} / {product.colors.length}
                 </span>
               </div>
             </div>
 
-            {/* Three Colour Thumbnails */}
-            <div className="grid grid-cols-3 gap-3">
+            {/* Colour Thumbnails */}
+            <div
+              className={`grid gap-3 ${
+                product.colors.length === 1
+                  ? "grid-cols-1 max-w-[180px]"
+                  : product.colors.length === 2
+                  ? "grid-cols-2 max-w-[360px]"
+                  : product.colors.length === 4
+                  ? "grid-cols-2 sm:grid-cols-4"
+                  : product.colors.length === 5
+                  ? "grid-cols-3 sm:grid-cols-5"
+                  : "grid-cols-3"
+              }`}
+            >
               {product.colors.map((variant, idx) => {
                 const isActive = idx === selectedColorIdx;
                 return (
@@ -222,7 +236,8 @@ export function ProductDetailsPage() {
             <div className="p-4 rounded-sm bg-white border border-[#C5A059]/50 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#003F46]">
-                  Choose Colour Variation (3 Options)
+                  Choose Colour Variation ({product.colors.length}{" "}
+                  {product.colors.length === 1 ? "Option" : "Options"})
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#005F60]">
                   <span
@@ -233,7 +248,15 @@ export function ProductDetailsPage() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5">
+              <div
+                className={`grid gap-2.5 ${
+                  product.colors.length === 1
+                    ? "grid-cols-1 max-w-[240px]"
+                    : product.colors.length === 2 || product.colors.length === 4 || product.colors.length === 5
+                    ? "grid-cols-2"
+                    : "grid-cols-3"
+                }`}
+              >
                 {product.colors.map((variant, idx) => {
                   const isActive = idx === selectedColorIdx;
                   return (

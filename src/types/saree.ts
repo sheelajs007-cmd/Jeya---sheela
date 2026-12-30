@@ -59,8 +59,8 @@ export interface SareeProduct {
   poseNote?: string;
   priceNote?: string;
   productNote?: string;
-  /** Strictly 3 distinct colour variations for every design */
-  colors: [SareeColorVariant, SareeColorVariant, SareeColorVariant];
+  /** Colour variations for this design */
+  colors: SareeColorVariant[];
 }
 
 export interface SareeCategoryInfo {
