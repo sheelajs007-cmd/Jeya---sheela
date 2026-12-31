@@ -27,7 +27,7 @@ export function HomePage() {
 
   return (
     <div className="bg-[#FFFDF7]">
-      {/* 1. LUXURY HERO SECTION — Royal Maroon & Gold Theme */}
+      {/* 1. LUXURY HERO SECTION — Royal Maroon & Gold Theme (no duplicate navbar) */}
       <section className="relative bg-gradient-to-br from-[#2B0209] via-[#5E0819] to-[#3A030E] text-white border-b-2 border-[#C5A059] overflow-hidden">
         {/* Subtle silk drapery & gold zari background accents */}
         <svg
@@ -206,6 +206,30 @@ export function HomePage() {
                 <div className="mx-6 h-1.5 rounded-b-[3px] bg-gradient-to-r from-[#875814] via-[#D9A74A] to-[#875814]" />
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Dancing Royal Peacock Video — Right Side Only (autoPlay, muted, loop) */}
+        <div className="relative z-10 flex justify-center pb-8 px-5 sm:px-10 min-[1360px]:p-0 min-[1360px]:block min-[1360px]:absolute min-[1360px]:bottom-14 min-[1360px]:right-[478px] 2xl:right-[515px] pointer-events-none">
+          <div
+            className="relative w-full max-w-[300px] sm:max-w-[330px] min-[1360px]:w-[290px] aspect-[506/336] overflow-hidden"
+            style={{
+              WebkitMaskImage:
+                "radial-gradient(ellipse 54% 54% at 50% 52%, #000 56%, transparent 100%)",
+              maskImage:
+                "radial-gradient(ellipse 54% 54% at 50% 52%, #000 56%, transparent 100%)",
+            }}
+          >
+            <video
+              src="/videos/peacock-dance.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label="Dancing royal peacock animation"
+              className="w-full h-full object-cover block"
+            />
           </div>
         </div>
       </section>
